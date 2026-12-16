@@ -1,18 +1,18 @@
 #!/bin/bash
-# center-laptop.sh
+
 # Places the MacBook's built-in display exactly centred beneath an external monitor.
-# Requires: displayplacer  (brew install displayplacer)
+# Requires displayplacer (brew install displayplacer)
 
 set -euo pipefail
 
 if ! command -v displayplacer >/dev/null 2>&1; then
-  echo "displayplacer not found. Install it with:  brew install displayplacer"
+  echo "displayplacer not found. Install it with brew install displayplacer"
   exit 1
 fi
 
 list=$(displayplacer list)
 
-# Find the persistent id of the built-in (laptop) screen
+# Find the persistent id of the built-in display
 builtin_id=$(awk '
   /^Persistent screen id:/ { id = $4 }
   /^Type:/ && tolower($0) ~ /built ?in/ { print id; exit }
